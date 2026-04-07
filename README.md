@@ -1,6 +1,6 @@
-# Portfolio Website
+# HTML Project
 
-This is my personal portfolio website showcasing my projects and skills.
+This is an HTML website showcasing my projects and skills.
 
 ## Features
 - Interactive task management application
@@ -8,4 +8,4 @@ This is my personal portfolio website showcasing my projects and skills.
 - Clean and responsive UI
 
 ## Live Site
-https://yourusername.github.io/portfolio/
+https://sravyamarina.github.io/Portfolio/ 
