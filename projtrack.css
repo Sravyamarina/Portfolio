@@ -1,0 +1,109 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: linear-gradient(to right, #eef2f3, #dfe9f3);
+  min-height: 100vh;
+  padding: 30px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.container {
+  max-width: 750px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+/* Input Section */
+.input-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+input {
+  flex: 2;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+select {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #4CAF50;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #45a049;
+}
+
+/* Tasks */
+.task {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 8px;
+  background: #f9f9f9;
+  transition: 0.2s;
+}
+
+.task:hover {
+  transform: scale(1.01);
+}
+
+.completed {
+  text-decoration: line-through;
+  color: gray;
+}
+
+/* Priority Colors */
+.high { border-left: 6px solid #ff4d4d; }
+.medium { border-left: 6px solid #ffa500; }
+.low { border-left: 6px solid #4CAF50; }
+
+/* Stats */
+.stats {
+  margin-top: 15px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Chart */
+canvas {
+  margin-top: 25px;
+}
+
+/* Small UX touch */
+.fade-in {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}

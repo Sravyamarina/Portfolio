@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Project Tracker</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<h1>📊 Student Project Tracker</h1>
+
+<div class="container">
+
+  <div class="input-group">
+    <input type="text" id="taskInput" placeholder="Enter a task">
+
+    <select id="priority">
+      <option value="high">High</option>
+      <option value="medium">Medium</option>
+      <option value="low">Low</option>
+    </select>
+
+    <button onclick="addTask()">Add</button>
+  </div>
+
+  <div id="taskList"></div>
+
+  <div class="stats">
+    Completed Tasks: <span id="completedCount">0</span>
+  </div>
+
+  <canvas id="taskChart"></canvas>
+
+</div>
+
+<script>
+  let completed = 0;
+
+  let counts = {
+    high: 0,
+    medium: 0,
+    low: 0
+  };
+
+  const ctx = document.getElementById('taskChart').getContext('2d');
+
+  const taskChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['High', 'Medium', 'Low'],
+      datasets: [{
+        label: 'Tasks by Priority',
+        data: [0, 0, 0],
+      }]
+    }
+  });
+
+  function updateChart() {
+    taskChart.data.datasets[0].data = [
+      counts.high,
+      counts.medium,
+      counts.low
+    ];
+    taskChart.update();
+  }
+
+  function addTask() {
+    const taskText = document.getElementById("taskInput").value;
+    const priority = document.getElementById("priority").value;
+
+    if (taskText === "") return;
+
+    counts[priority]++;
+    updateChart();
+
+    const taskDiv = document.createElement("div");
+    taskDiv.classList.add("task", priority, "fade-in");
+
+    const span = document.createElement("span");
+    span.innerText = taskText;
+
+    const completeBtn = document.createElement("button");
+    completeBtn.innerText = "✔";
+
+    completeBtn.onclick = function () {
+      span.classList.toggle("completed");
+
+      if (span.classList.contains("completed")) {
+        completed++;
+      } else {
+        completed--;
+      }
+
+      document.getElementById("completedCount").innerText = completed;
+    };
+
+    taskDiv.appendChild(span);
+    taskDiv.appendChild(completeBtn);
+
+    document.getElementById("taskList").appendChild(taskDiv);
+
+    document.getElementById("taskInput").value = "";
+  }
+</script>
+
+</body>
+</html>
